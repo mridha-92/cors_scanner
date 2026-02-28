@@ -1,0 +1,69 @@
+# ══════════════════════════════════════════════════════════════════
+#  AI-Integrated CORS Scanner v4.0 — requirements.txt
+#  Supports Python 3.10 / 3.11 / 3.12 / 3.13
+# ══════════════════════════════════════════════════════════════════
+
+# ── CORE (always required) ─────────────────────────────────────────
+requests>=2.31.0          # HTTP sync fallback + Slack/Discord/Teams webhooks
+urllib3>=2.0.0            # Bundled with requests; suppresses InsecureRequestWarning
+
+# ── ASYNC ENGINE (strongly recommended — 10–50x speed boost) ───────
+# aiohttp dropped support for Python 3.13 in earlier releases.
+# Use the version ranges below for your Python version:
+#
+#   Python 3.10 / 3.11 / 3.12:
+aiohttp>=3.9.0
+#
+#   Python 3.13 — uncomment the line below instead:
+# aiohttp>=3.11.0
+#
+# If aiohttp fails to install, the scanner automatically falls back
+# to sync mode using requests — no code changes required.
+
+# ── AI PATH 1: GPT-4 Analysis (optional) ───────────────────────────
+openai>=1.12.0
+
+# ── AI PATH 3: ML Classification (optional) ────────────────────────
+numpy>=1.26.0             # v2.x also supported
+scikit-learn>=1.3.0
+
+# ── TERMINAL UI (optional — enhanced output) ────────────────────────
+rich>=13.7.0
+
+# ══════════════════════════════════════════════════════════════════
+#  INSTALL INSTRUCTIONS
+# ══════════════════════════════════════════════════════════════════
+#
+#  Standard install:
+#    pip install -r requirements.txt
+#
+#  If aiohttp fails on Python 3.13:
+#    pip install --upgrade pip
+#    pip install aiohttp --upgrade
+#    pip install aiohttp --pre            # if stable still fails
+#
+#  If behind a corporate proxy / SSL errors:
+#    pip install -r requirements.txt \
+#      --trusted-host pypi.org \
+#      --trusted-host files.pythonhosted.org
+#
+#  Minimum install (sync mode only — scanner still fully works):
+#    pip install requests urllib3
+#
+#  Verify aiohttp after install:
+#    python -c "import aiohttp; print('aiohttp OK:', aiohttp.__version__)"
+#
+# ══════════════════════════════════════════════════════════════════
+#  LOCAL LLM — Ollama (no pip package needed)
+# ══════════════════════════════════════════════════════════════════
+#
+#  1. Install:  https://ollama.ai
+#  2. Start:    ollama serve
+#  3. Pull:     ollama pull mistral
+#               ollama pull llama2
+#               ollama pull codellama
+#               ollama pull phi
+#
+#  Scanner auto-detects Ollama on localhost:11434.
+#  Falls back to OfflineAnalyzer if Ollama is not running.
+# ══════════════════════════════════════════════════════════════════
